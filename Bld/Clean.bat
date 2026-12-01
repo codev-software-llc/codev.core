@@ -2,7 +2,7 @@
 @rem Setup the script.  This will save the current directory.
 @rem ----------------------------------------------------------------
 @echo off
-@echo Clean - Codev.Core
+@echo Clean - Codev (Core)
 
 pushd %~dp0%
 
