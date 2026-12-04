@@ -44,16 +44,15 @@ namespace Codev.Core.Repository.Sqlite
             ValidateRepository<IdentityEntity>.Add(entity);
 
             SqliteAccess.CallStatement(
-                "INSERT INTO [Identities] ([IsActive], [Flags], [DateCreated], [DateModified], [ConfirmationAttempts], [DateTimeZoneId], [SerializedData]) VALUES (1, ?, ?, ?, ?, ?, ?)",
+                "INSERT INTO [Identities] ([IsActive], [Flags], [DateCreated], [DateModified], [DateTimeZoneId], [SerializedData]) VALUES (1, ?, ?, ?, ?, ?)",
                 this.DataSource,
                 (command) =>
                     {
-                        command.AddInputParameter<IdentityFlags>("Flags"               , entity.Flags               );
-                        command.AddInputParameter<Instant>      ("DateCreated"         , entity.DateCreated         );
-                        command.AddInputParameter<Instant>      ("DateModified"        , entity.DateModified        );
-                        command.AddInputParameter<Int32>        ("ConfirmationAttempts", entity.ConfirmationAttempts);
-                        command.AddInputParameter<String>       ("DateTimeZoneId"      , entity.TimeZone.Id         );
-                        command.AddInputParameter<String>       ("SerializedData"      , String.Empty               );
+                        command.AddInputParameter<IdentityFlags>("Flags"         , entity.Flags         );
+                        command.AddInputParameter<Instant>      ("DateCreated"   , entity.DateCreated   );
+                        command.AddInputParameter<Instant>      ("DateModified"  , entity.DateModified  );
+                        command.AddInputParameter<String>       ("DateTimeZoneId", entity.TimeZone.Id   );
+                        command.AddInputParameter<String>       ("SerializedData", entity.SerializedData);
                     },
                 (command) =>
                     {
@@ -179,17 +178,16 @@ namespace Codev.Core.Repository.Sqlite
             ValidateRepository<IdentityEntity>.Update(entity);
 
             SqliteAccess.CallStatement(
-                "UPDATE [Identies] SET [Flags] = ?, [DateCreated] = ?, [DateModified] = ?, [ConfirmationAttempts] = ?, [DateTimeZoneId] = ?, [SerializedData] = ? WHERE [RowId] = ?",
+                "UPDATE [Identies] SET [Flags] = ?, [DateCreated] = ?, [DateModified] = ?, [DateTimeZoneId] = ?, [SerializedData] = ? WHERE [RowId] = ?",
                 this.DataSource,
                 (command) =>
                     {
-                        command.AddInputParameter<IdentityFlags>("Flags"               , entity.Flags               );
-                        command.AddInputParameter<Instant>      ("DateCreated"         , entity.DateCreated         );
-                        command.AddInputParameter<Instant>      ("DateModified"        , entity.DateModified        );
-                        command.AddInputParameter<Int32>        ("ConfirmationAttempts", entity.ConfirmationAttempts);
-                        command.AddInputParameter<String>       ("DateTimeZoneId"      , entity.TimeZone.Id         );
-                        command.AddInputParameter<String>       ("SerializedData"      , String.Empty               );
-                        command.AddInputParameter<Int32>        ("RowId"               , entity.Id                  );
+                        command.AddInputParameter<IdentityFlags>("Flags"         , entity.Flags         );
+                        command.AddInputParameter<Instant>      ("DateCreated"   , entity.DateCreated   );
+                        command.AddInputParameter<Instant>      ("DateModified"  , entity.DateModified  );
+                        command.AddInputParameter<String>       ("DateTimeZoneId", entity.TimeZone.Id   );
+                        command.AddInputParameter<String>       ("SerializedData", entity.SerializedData);
+                        command.AddInputParameter<Int32>        ("RowId"         , entity.Id            );
                     },
                 (command, reader) =>
                     {
@@ -485,10 +483,9 @@ namespace Codev.Core.Repository.Sqlite
             IdentityEntity entity = new(
                 reader.GetBaseEntity())
                     {
-                        Flags                = reader.GetValue<IdentityFlags>("Flags")               ,
-                        ConfirmationAttempts = reader.GetValue<Int32>        ("ConfirmationAttempts"),
-                        TimeZone             = dateTimeZone                                          ,
-                     //   Token                = data
+                        Flags          = reader.GetValue<IdentityFlags>("Flags"),
+                        TimeZone       = dateTimeZone                           ,
+                        SerializedData = reader.GetValue<String>("SerializedData")
                     };
 
             return entity;

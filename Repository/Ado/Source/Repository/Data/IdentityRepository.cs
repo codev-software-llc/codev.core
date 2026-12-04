@@ -47,12 +47,11 @@ namespace Codev.Core.Repository.Ado
                 this.DataSource,
                 (command) =>
                     {
-                        command.AddInputParameter<IdentityFlags>("Flags"               , entity.Flags               );
-                        command.AddInputParameter<Instant>      ("DateCreated"         , entity.DateCreated         );
-                        command.AddInputParameter<Instant>      ("DateModified"        , entity.DateModified        );
-                        command.AddInputParameter<Int32>        ("ConfirmationAttempts", entity.ConfirmationAttempts);
-                        command.AddInputParameter<String>       ("DateTimeZoneId"      , entity.TimeZone.Id         );
-                        command.AddInputParameter<String>       ("SerializedData"      , entity.SerializedData      );
+                        command.AddInputParameter<IdentityFlags>("Flags"         , entity.Flags         );
+                        command.AddInputParameter<Instant>      ("DateCreated"   , entity.DateCreated   );
+                        command.AddInputParameter<Instant>      ("DateModified"  , entity.DateModified  );
+                        command.AddInputParameter<String>       ("DateTimeZoneId", entity.TimeZone.Id   );
+                        command.AddInputParameter<String>       ("SerializedData", entity.SerializedData);
                     },
                 (command, reader) =>
                     {
@@ -184,14 +183,13 @@ namespace Codev.Core.Repository.Ado
                 this.DataSource,
                 (command) =>
                     {
-                        command.AddInputParameter<Int32>        ("RowId"               , entity.Id                  );
-                        command.AddInputParameter<Byte[]>       ("RowVersion"          , entity.Version             );
-                        command.AddInputParameter<IdentityFlags>("Flags"               , entity.Flags               );
-                        command.AddInputParameter<Instant>      ("DateCreated"         , entity.DateCreated         );
-                        command.AddInputParameter<Instant>      ("DateModified"        , entity.DateModified        );
-                        command.AddInputParameter<Int32>        ("ConfirmationAttempts", entity.ConfirmationAttempts);
-                        command.AddInputParameter<String>       ("DateTimeZoneId"      , entity.TimeZone.Id         );
-                        command.AddInputParameter<String>       ("SerializedData"      , entity.SerializedData      );
+                        command.AddInputParameter<Int32>        ("RowId"         , entity.Id            );
+                        command.AddInputParameter<Byte[]>       ("RowVersion"    , entity.Version       );
+                        command.AddInputParameter<IdentityFlags>("Flags"         , entity.Flags         );
+                        command.AddInputParameter<Instant>      ("DateCreated"   , entity.DateCreated   );
+                        command.AddInputParameter<Instant>      ("DateModified"  , entity.DateModified  );
+                        command.AddInputParameter<String>       ("DateTimeZoneId", entity.TimeZone.Id   );
+                        command.AddInputParameter<String>       ("SerializedData", entity.SerializedData);
                     },
                 (command, reader) =>
                     {
@@ -486,9 +484,9 @@ namespace Codev.Core.Repository.Ado
 
             IdentityEntity entity = new IdentityEntity(reader.GetBaseEntity())
                 {
-                    Flags                = reader.GetValue<IdentityFlags>("Flags")               ,
-                    ConfirmationAttempts = reader.GetValue<Int32>        ("ConfirmationAttempts"),
-                    TimeZone             = dateTimeZone
+                    Flags          = reader.GetValue<IdentityFlags>("Flags"),
+                    TimeZone       = dateTimeZone                           ,
+                    SerializedData = reader.GetValue<String>("SerializedData")
                 };
 
             return entity;

@@ -3,14 +3,13 @@
 -------------------------------------------------------------------------------
 CREATE PROCEDURE [core].[Identity_Update]
 (
-    @RowId                INT          ,
-    @RowVersion           TIMESTAMP    ,
-    @Flags                BIGINT       ,
-    @DateCreated          DATETIME     ,
-    @DateModified         DATETIME     ,
-    @ConfirmationAttempts INT          ,
-    @DateTimeZoneId       NVARCHAR(128),
-    @SerializedData       NVARCHAR(MAX)
+    @RowId          INT          ,
+    @RowVersion     TIMESTAMP    ,
+    @Flags          BIGINT       ,
+    @DateCreated    DATETIME     ,
+    @DateModified   DATETIME     ,
+    @DateTimeZoneId NVARCHAR(128),
+    @SerializedData NVARCHAR(MAX)
 )
 AS
 BEGIN
@@ -18,12 +17,11 @@ BEGIN
     SET NOCOUNT ON;
 
     UPDATE [core].[Identities] SET
-        [Flags]                = @Flags               ,
-        [DateCreated]          = @DateCreated         ,
-        [DateModified]         = @DateModified        ,
-        [ConfirmationAttempts] = @ConfirmationAttempts,
-        [DateTimeZoneId]       = @DateTimeZoneId      ,
-        [SerializedData]       = @SerializedData
+        [Flags]          = @Flags         ,
+        [DateCreated]    = @DateCreated   ,
+        [DateModified]   = @DateModified  ,
+        [DateTimeZoneId] = @DateTimeZoneId,
+        [SerializedData] = @SerializedData
     WHERE ([RowId] = @RowId) AND ([RowVersion] = @RowVersion)
 
     IF (@@ROWCOUNT = 0)

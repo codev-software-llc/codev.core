@@ -13,15 +13,14 @@ BEGIN
     SET NOCOUNT ON;
 
     SELECT
-        e.[RowId]                as 'RowId'               ,
-        e.[RowVersion]           as 'RowVersion'          ,
-        e.[IsActive]             as 'IsActive'            ,
-        e.[Flags]                as 'Flags'               ,
-        e.[DateCreated]          as 'DateCreated'         ,
-        e.[DateModified]         as 'DateModified'        ,
-        e.[ConfirmationAttempts] as 'ConfirmationAttempts',
-        e.[DateTimeZoneId]       as 'DateTimeZoneId'      ,
-        e.[SerializedData]       as 'SerializedData'
+        e.[RowId]          as 'RowId'         ,
+        e.[RowVersion]     as 'RowVersion'    ,
+        e.[IsActive]       as 'IsActive'      ,
+        e.[Flags]          as 'Flags'         ,
+        e.[DateCreated]    as 'DateCreated'   ,
+        e.[DateModified]   as 'DateModified'  ,
+        e.[DateTimeZoneId] as 'DateTimeZoneId',
+        e.[SerializedData] as 'SerializedData'
      FROM [core].[Identities] e
          JOIN [core].[ServiceLinks] s on s.[IdentityId] = e.[RowId]
      WHERE (s.[RowId] = @ServiceLinkId) AND (e.[IsActive] = 1)

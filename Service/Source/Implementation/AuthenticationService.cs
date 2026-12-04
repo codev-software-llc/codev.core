@@ -400,10 +400,9 @@ namespace Codev.Core.Service.Authentication
             //
             IdentityEntity identityEntity = new IdentityEntity(instantNow)
                 {
-                    Flags                = IdentityFlags.None,
-                    ConfirmationAttempts = 0,
-                    TimeZone             = DateTimeZoneProviders.Tzdb.GetSystemDefault(),
-                    SerializedData       = serializedData
+                    Flags          = IdentityFlags.None,
+                    TimeZone       = DateTimeZoneProviders.Tzdb.GetSystemDefault(),
+                    SerializedData = serializedData
                 };
 
             this.IdentityRepository.Add(identityEntity);

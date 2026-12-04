@@ -1,14 +1,13 @@
 ﻿-------------------------------------------------------------------------------
--- Add a new entity to the store.
+-- Add a new identity.
 -------------------------------------------------------------------------------
 CREATE PROCEDURE [core].[Identity_Add]
 (
-    @Flags                BIGINT       ,
-    @DateCreated          DATETIME     ,
-    @DateModified         DATETIME     ,
-    @ConfirmationAttempts INT          ,
-    @DateTimeZoneId       NVARCHAR(128),
-    @SerializedData       NVARCHAR(MAX)
+    @Flags          BIGINT       ,
+    @DateCreated    DATETIME     ,
+    @DateModified   DATETIME     ,
+    @DateTimeZoneId NVARCHAR(128),
+    @SerializedData NVARCHAR(MAX)
 )
 AS
 BEGIN
@@ -17,22 +16,20 @@ BEGIN
 
     INSERT INTO [core].[Identities]
         (
-            [IsActive]            ,
-            [Flags]               ,
-            [DateCreated]         ,
-            [DateModified]        ,
-            [ConfirmationAttempts],
-            [DateTimeZoneId]      ,
+            [IsActive]      ,
+            [Flags]         ,
+            [DateCreated]   ,
+            [DateModified]  ,
+            [DateTimeZoneId],
             [SerializedData]
         ) 
     VALUES
         (
-            1                    ,
-            @Flags               ,
-            @DateCreated         ,
-            @DateModified        ,
-            @ConfirmationAttempts,
-            @DateTimeZoneId      ,
+            1              ,
+            @Flags         ,
+            @DateCreated   ,
+            @DateModified  ,
+            @DateTimeZoneId,
             @SerializedData
         )
 

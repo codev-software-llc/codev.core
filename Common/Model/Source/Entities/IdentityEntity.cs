@@ -50,13 +50,6 @@ namespace Codev.Core.Model
 
         ///--------------------------------------------------------------------
         /// <summary>
-        /// Get or set the count of confirmation attempts for the identity.
-        /// </summary>
-        ///--------------------------------------------------------------------
-        public Int32 ConfirmationAttempts { get; set; }
-
-        ///--------------------------------------------------------------------
-        /// <summary>
         /// Get or set the time zone for the user.
         /// </summary>
         ///--------------------------------------------------------------------
