@@ -5,7 +5,6 @@
 //-----------------------------------------------------------------------------
 namespace Codev.Core.Model
 {
-    using System;
     using Codev.Core.Base;
     using NodaTime;
 
