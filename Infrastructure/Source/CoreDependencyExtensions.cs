@@ -1,5 +1,5 @@
 ﻿//-----------------------------------------------------------------------------
-// <copyright file="VinoDependencyExtensions.cs" company="Codev Software, LLC">
+// <copyright file="CoreDependencyExtensions.cs" company="Codev Software, LLC">
 // Copyright © 2026
 // </copyright>
 //-----------------------------------------------------------------------------
@@ -7,7 +7,6 @@ namespace Codev.Core.Infrastructure
 {
     using Codev.Core.Interface;
     using Codev.Core.Provider.Authentication;
-    using Codev.Core.Provider.Banking.Memory;
     using Codev.Core.Provider.Cache;
     using Codev.Core.Provider.Cipher;
     using Codev.Core.Provider.Communication;
@@ -79,16 +78,13 @@ namespace Codev.Core.Infrastructure
             // Add default providers.  These can be overridden if the consumer
             // application adds the same provider interface.
             //
-            services.AddScoped<ICacheProvider               , NoCacheProvider>();
-            services.AddScoped<ICipherProvider              , DesCipherProvider>();
-            services.AddScoped<IAuthenticationProvider      , CodevAuthProvider>();
-            services.AddScoped<IEmailClientProvider         , NoSmtpProvider>();
-            services.AddScoped<ISmsClientProvider           , NoSmsProvider>();
-            services.AddScoped<IExportProvider              , ExportXmlProvider>();
-            services.AddScoped<ISecretProvider              , CodevSecretProvider>();
-            services.AddScoped<ISubscriptionPlanProvider    , MemorySubscriptionPlanProvider>();
-            services.AddScoped<IPaymentProvider             , MemoryPaymentProvider>();
-            services.AddScoped<ISubscriptionCustomerProvider, MemorySubscriptionCustomerProvider>();
+            services.AddScoped<ICacheProvider         , NoCacheProvider>();
+            services.AddScoped<ICipherProvider        , DesCipherProvider>();
+            services.AddScoped<IAuthenticationProvider, CodevAuthProvider>();
+            services.AddScoped<IEmailClientProvider   , NoSmtpProvider>();
+            services.AddScoped<ISmsClientProvider     , NoSmsProvider>();
+            services.AddScoped<IExportProvider        , ExportXmlProvider>();
+            services.AddScoped<ISecretProvider        , CodevSecretProvider>();
 
             // Add the full contingincy of export providers. Althought the
             // default becomes XML (added last), the other would be nice

@@ -9,10 +9,7 @@
     <Project Path="Common/Model/Codev.Core.Model.csproj" />
   </Folder>
   <Folder Name="/Data/">
-    <Project Path="Data/Ado/Core/Core.Data.sqlproj" Id="bc482886-14c9-4040-b301-55ae9a26b578">
-      <Deploy />
-    </Project>
-    <Project Path="Data/Ado/Test/Core.Test.sqlproj" Id="a7e13183-48cf-44a0-b870-570d5794939e">
+    <Project Path="Data/Ado/Core.Data.sqlproj" Id="bc482886-14c9-4040-b301-55ae9a26b578">
       <Deploy />
     </Project>
   </Folder>
@@ -22,13 +19,6 @@
   <Folder Name="/Provider/" />
   <Folder Name="/Provider/Authentication/">
     <Project Path="Provider/Common/Codev.Core.Provider.Authentication.csproj" />
-  </Folder>
-  <Folder Name="/Provider/Banking/">
-    <Project Path="Provider/Banking/Fake/Codev.Core.Provider.Banking.Fake.csproj" />
-    <Project Path="Provider/Banking/Memory/Codev.Core.Provider.Banking.Memory.csproj" />
-    <Project Path="Provider/Banking/PayPal/Codev.Core.Provider.Banking.PayPal.csproj" />
-    <Project Path="Provider/Banking/Stripe/Codev.Core.Provider.Banking.Stripe.csproj" />
-    <Project Path="Provider/Banking/Stub/Codev.Core.Provider.Banking.Stub.csproj" />
   </Folder>
   <Folder Name="/Provider/Cache/">
     <Project Path="Provider/Cache/Codev.Core.Provider.Cache.csproj" />

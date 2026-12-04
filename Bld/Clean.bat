@@ -2,7 +2,7 @@
 @rem Setup the script.  This will save the current directory.
 @rem ----------------------------------------------------------------
 @echo off
-@echo Clean - Codev (Core)
+@echo Clean - Codev.Core
 
 pushd %~dp0%
 
@@ -33,7 +33,7 @@ pushd ..\Publish
 )
 popd
 
-for %%X IN (Core,Test) DO (
+for %%X IN (Core) DO (
 
   @if EXIST "..\Data\Ado\%%X" (
     pushd ..\Data\Ado\%%X
@@ -83,21 +83,6 @@ for %%X IN (Cache,Cipher,Common,Communication,Export,Secret) DO (
     FOR %%Y IN (obj,bin) DO (
       @if EXIST %%Y (
       rd /s /q %%Y
-      )
-    )
-
-    popd
-  )
-)
-
-for %%X IN (Fake,Memory,PayPal,Stripe,Stub) DO (
-
-  @if EXIST "..\Provider\Banking\%%X" (
-    pushd ..\Provider\Banking\%%X
-
-    FOR %%Y IN (obj,bin) DO (
-      @if EXIST %%Y (
-        rd /s /q %%Y
       )
     )
 

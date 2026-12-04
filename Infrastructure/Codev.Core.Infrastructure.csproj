@@ -24,11 +24,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Provider\Banking\Fake\Codev.Core.Provider.Banking.Fake.csproj" />
-    <ProjectReference Include="..\Provider\Banking\Memory\Codev.Core.Provider.Banking.Memory.csproj" />
-    <ProjectReference Include="..\Provider\Banking\PayPal\Codev.Core.Provider.Banking.PayPal.csproj" />
-    <ProjectReference Include="..\Provider\Banking\Stripe\Codev.Core.Provider.Banking.Stripe.csproj" />
-    <ProjectReference Include="..\Provider\Banking\Stub\Codev.Core.Provider.Banking.Stub.csproj" />
     <ProjectReference Include="..\Provider\Cache\Codev.Core.Provider.Cache.csproj" />
     <ProjectReference Include="..\Provider\Cipher\Codev.Core.Provider.Cipher.csproj" />
     <ProjectReference Include="..\Provider\Common\Codev.Core.Provider.Authentication.csproj" />
