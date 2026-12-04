@@ -8,8 +8,7 @@ CREATE PROCEDURE [core].[Identity_Update]
     @Flags          BIGINT       ,
     @DateCreated    DATETIME     ,
     @DateModified   DATETIME     ,
-    @DateTimeZoneId NVARCHAR(128),
-    @SerializedData NVARCHAR(MAX)
+    @DateTimeZoneId NVARCHAR(128)
 )
 AS
 BEGIN
@@ -20,8 +19,7 @@ BEGIN
         [Flags]          = @Flags         ,
         [DateCreated]    = @DateCreated   ,
         [DateModified]   = @DateModified  ,
-        [DateTimeZoneId] = @DateTimeZoneId,
-        [SerializedData] = @SerializedData
+        [DateTimeZoneId] = @DateTimeZoneId
     WHERE ([RowId] = @RowId) AND ([RowVersion] = @RowVersion)
 
     IF (@@ROWCOUNT = 0)

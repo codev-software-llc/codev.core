@@ -9,8 +9,7 @@ CREATE TABLE [core].[Identities]
     [Flags]          BIGINT              NOT NULL,
     [DateCreated]    DATETIME            NOT NULL,
     [DateModified]   DATETIME            NOT NULL,
-    [DateTimeZoneId] NVARCHAR(128)       NOT NULL,
-    [SerializedData] NVARCHAR(MAX)       NOT NULL
+    [DateTimeZoneId] NVARCHAR(128)       NOT NULL
 )
 GO
 

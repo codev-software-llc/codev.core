@@ -156,8 +156,7 @@ namespace Codev.Core.Service.Authentication
         Destination Register(
             String   address,
             String   password,
-            Duration expiration,
-            String   serializedData);
+            Duration expiration);
 
         ///--------------------------------------------------------------------
         /// <summary>
@@ -191,15 +190,6 @@ namespace Codev.Core.Service.Authentication
         void SetTimeZone(
             Reference<Identity> identityReference,
             DateTimeZone        timeZone);
-
-        ///--------------------------------------------------------------------
-        /// <summary>
-        /// Update application data.
-        /// </summary>
-        ///--------------------------------------------------------------------
-        void UpdateSerializedData(
-            Reference<Identity> identityReference,
-            String              serializedData);
         #endregion
     }
 }

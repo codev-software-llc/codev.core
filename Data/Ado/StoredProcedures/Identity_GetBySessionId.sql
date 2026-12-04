@@ -19,8 +19,7 @@ BEGIN
         e.[Flags]          as 'Flags'         ,
         e.[DateCreated]    as 'DateCreated'   ,
         e.[DateModified]   as 'DateModified'  ,
-        e.[DateTimeZoneId] as 'DateTimeZoneId',
-        e.[SerializedData] as 'SerializedData'
+        e.[DateTimeZoneId] as 'DateTimeZoneId'
      FROM [core].[Identities] e
          JOIN [core].[Sessions] s on s.[IdentityId] = e.[RowId]
      WHERE (s.[RowId] = @SessionId) AND (e.[IsActive] = 1)

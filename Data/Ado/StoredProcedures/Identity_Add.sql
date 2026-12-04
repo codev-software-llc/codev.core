@@ -6,8 +6,7 @@ CREATE PROCEDURE [core].[Identity_Add]
     @Flags          BIGINT       ,
     @DateCreated    DATETIME     ,
     @DateModified   DATETIME     ,
-    @DateTimeZoneId NVARCHAR(128),
-    @SerializedData NVARCHAR(MAX)
+    @DateTimeZoneId NVARCHAR(128)
 )
 AS
 BEGIN
@@ -20,8 +19,7 @@ BEGIN
             [Flags]         ,
             [DateCreated]   ,
             [DateModified]  ,
-            [DateTimeZoneId],
-            [SerializedData]
+            [DateTimeZoneId]
         ) 
     VALUES
         (
@@ -29,8 +27,7 @@ BEGIN
             @Flags         ,
             @DateCreated   ,
             @DateModified  ,
-            @DateTimeZoneId,
-            @SerializedData
+            @DateTimeZoneId
         )
 
     SELECT [RowId] as 'RowId', [RowVersion] as 'RowVersion' FROM [core].[Identities] WHERE [RowId] = @@IDENTITY

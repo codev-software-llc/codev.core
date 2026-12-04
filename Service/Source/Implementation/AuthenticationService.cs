@@ -391,8 +391,7 @@ namespace Codev.Core.Service.Authentication
         public Destination Register(
             String   address,
             String   password,
-            Duration expiration,
-            String   serializedData)
+            Duration expiration)
         {
             Instant instantNow = this.ClockService.GetCurrentInstant();
 
@@ -400,9 +399,8 @@ namespace Codev.Core.Service.Authentication
             //
             IdentityEntity identityEntity = new IdentityEntity(instantNow)
                 {
-                    Flags          = IdentityFlags.None,
-                    TimeZone       = DateTimeZoneProviders.Tzdb.GetSystemDefault(),
-                    SerializedData = serializedData
+                    Flags    = IdentityFlags.None,
+                    TimeZone = DateTimeZoneProviders.Tzdb.GetSystemDefault()
                 };
 
             this.IdentityRepository.Add(identityEntity);
@@ -514,21 +512,6 @@ namespace Codev.Core.Service.Authentication
         {
             identityEntity.TimeZone     = timeZone;
             identityEntity.DateModified = this.ClockService.GetCurrentInstant();
-
-            this.IdentityRepository.Update(identityEntity);
-        }
-
-        ///--------------------------------------------------------------------
-        /// <summary>
-        /// Update the serialized data for the identity.
-        /// </summary>
-        ///--------------------------------------------------------------------
-        public void UpdateSerializedData(
-            IdentityEntity identityEntity,
-            String         serializeData)
-        {
-            identityEntity.DateModified   = this.ClockService.GetCurrentInstant();
-            identityEntity.SerializedData = serializeData;
 
             this.IdentityRepository.Update(identityEntity);
         }
