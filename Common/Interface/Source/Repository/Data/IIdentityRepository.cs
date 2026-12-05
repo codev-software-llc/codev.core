@@ -49,14 +49,6 @@ namespace Codev.Core.Interface
 
         ///--------------------------------------------------------------------
         /// <summary>
-        /// Return the identity with the payment method.
-        /// </summary>
-        ///--------------------------------------------------------------------
-        IdentityEntity GetByPaymentMethod(
-            PaymentMethodEntity paymentMethod);
-
-        ///--------------------------------------------------------------------
-        /// <summary>
         /// Return the user by the service link.
         /// </summary>
         ///--------------------------------------------------------------------

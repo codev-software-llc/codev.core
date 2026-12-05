@@ -14,7 +14,6 @@ namespace Codev.Core.Infrastructure
     using Codev.Core.Repository.Ado;
     using Codev.Core.Service.Asset;
     using Codev.Core.Service.Authentication;
-    using Codev.Core.Service.Banking;
     using Codev.Core.Service.Cache;
     using Codev.Core.Service.Cipher;
     using Codev.Core.Service.Clock;
@@ -66,9 +65,6 @@ namespace Codev.Core.Infrastructure
             services.AddScoped<IErrorLogRepository          , ErrorLogRepository>();
             services.AddScoped<IIdentityRepository          , IdentityRepository>();
             services.AddScoped<ILicenseRepository           , LicenseRepository>();
-            services.AddScoped<IPaymentMethodRepository     , PaymentMethodRepository>();
-            services.AddScoped<IPaymentRepository           , PaymentRepository>();
-            services.AddScoped<IPaymentTransactionRepository, PaymentTransactionRepository>();
             services.AddScoped<IScheduledTaskRepository     , ScheduledTaskRepository>();
             services.AddScoped<IServiceLinkRepository       , ServiceLinkRepository>();
             services.AddScoped<ISessionRepository           , SessionRepository>();
@@ -108,7 +104,6 @@ namespace Codev.Core.Infrastructure
             services.AddScoped<IExportService        , ExportService>();
             services.AddScoped<ILicenseService       , LicenseService>();
             services.AddScoped<INotifyService        , NotifyService>();
-            services.AddScoped<IPaymentService       , PaymentService>();
             services.AddScoped<IScheduledTaskService , ScheduledTaskService>();
             services.AddScoped<ISerializerService    , SerializerService>();
             services.AddScoped<IServiceLinkService   , ServiceLinkService>();

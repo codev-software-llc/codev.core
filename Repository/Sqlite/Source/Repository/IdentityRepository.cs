@@ -312,34 +312,6 @@ namespace Codev.Core.Repository.Sqlite
 
         ///--------------------------------------------------------------------
         /// <summary>
-        /// Return the identity by the payment method.
-        /// </summary>
-        ///--------------------------------------------------------------------
-        public IdentityEntity GetByPaymentMethod(
-            PaymentMethodEntity paymentMethod)
-        {
-            IdentityEntity entity = null;
-
-            SqliteAccess.CallStatement(
-                "SELECT e.[RowId], e.[RowVersion], e.[IsActive], e.[Flags], e.[DateCreated], e.[DateModified], e.[ConfirmationAttempts], e.[DateTimeZoneId], e.[SerializedData] FROM [Identities] e JOIN [PaymentMethods] p on p.[IdentityId] = e.[RowId] WHERE p.[RowId] = ?",
-                this.DataSource,
-                (command) =>
-                    {
-                        command.AddInputParameter<Int32>("PaymentMethodId", paymentMethod.Id);
-                    },
-                (command, reader) =>
-                    {
-                        while (reader.Read())
-                        {
-                            entity = LoadEntity(reader);
-                        }
-                    });
-
-            return entity;
-        }
-
-        ///--------------------------------------------------------------------
-        /// <summary>
         /// Return the identity by the service link.
         /// </summary>
         ///--------------------------------------------------------------------

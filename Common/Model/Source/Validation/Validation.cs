@@ -81,25 +81,6 @@ namespace Codev.Core.Model
 
         ///--------------------------------------------------------------------
         /// <summary>
-        /// This will validate the payment receipt information.
-        /// </summary>
-        ///--------------------------------------------------------------------
-        public static void Receipt(
-            Payment  paymentReceipt,
-            TransactionType transactionType)
-        {
-            Validation.ValidateParameter<Payment>("paymentReceipt", paymentReceipt);
-
-            Validation.Token(paymentReceipt.PaymentToken);
-
-            if (paymentReceipt.TransactionType != transactionType)
-            {
-                throw new ArgumentException("Invalid transaction type for receipt");
-            }
-        }
-
-        ///--------------------------------------------------------------------
-        /// <summary>
         /// Validate the parameter.
         /// </summary>
         ///-------------------------------------------------------------------- 
@@ -174,25 +155,6 @@ namespace Codev.Core.Model
                 if (String.IsNullOrWhiteSpace(emailMessage.Body))
                 {
                     throw new ArgumentException(String.Format("{0}.Body", name));
-                }
-            } 
-            else if (typeof(T) == typeof(Payment))
-            {
-                Payment receipt = value as Payment;
-
-                if (receipt.PaymentMethodToken == null)
-                {
-                    throw new ArgumentException(String.Format("{0}.PaymentMethodToken", name));
-                }
-
-                if (receipt.PaymentToken == null)
-                {
-                    throw new ArgumentException(String.Format("{0}.PaymentToken", name));
-                }
-
-                if (receipt.PaymentAmount.Amount <= 0.00m)
-                {
-                    throw new ArgumentException(String.Format("{0}.PaymentAmount", name));
                 }
             }
         }

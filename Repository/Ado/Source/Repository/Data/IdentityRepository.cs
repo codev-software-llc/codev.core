@@ -311,34 +311,6 @@ namespace Codev.Core.Repository.Ado
 
             return identity;
         }
-                
-        ///--------------------------------------------------------------------
-        /// <summary>
-        /// Return the identity by the payment method.
-        /// </summary>
-        ///--------------------------------------------------------------------
-        public IdentityEntity GetByPaymentMethod(
-            PaymentMethodEntity paymentMethod)
-        {
-            IdentityEntity identity = null;
-
-            AdoAccess.CallProcedure(
-                "Identity_GetByPaymentMethodId",
-                this.DataSource,
-                (command) =>
-                    {
-                        command.AddInputParameter<Int32>("PaymentMethodId", paymentMethod.Id);
-                    },
-                (command, reader) =>
-                    {
-                        while (reader.Read())
-                        {
-                            identity = this.LoadEntity(reader);
-                        }
-                    });
-
-            return identity;
-        }
 
         ///--------------------------------------------------------------------
         /// <summary>
