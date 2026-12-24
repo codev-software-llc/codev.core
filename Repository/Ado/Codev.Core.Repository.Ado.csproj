@@ -10,8 +10,9 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Data.SqlClient" Version="8.0.0" />
-      <PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.0" />
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
+    <!-- REMOVE ME WHEN Microsoft.Data.SqlClient updates past 8.0.0 -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
     <PackageReference Include="NodaTime" Version="3.3.7" />
     <PackageReference Include="NodaTime.Serialization.SystemTextJson" Version="1.4.0" />
   </ItemGroup>
